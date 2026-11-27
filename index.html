@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Trí Tuệ Nhân Tạo (AI) - Khối 12</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #eef2f7;
+            color: #2c3e50;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        /* Logo AI Neural Network */
+        .header-box {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f4f8;
+            padding-bottom: 20px;
+        }
+        .ai-logo {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 12px auto;
+            background: linear-gradient(135deg, #1e3799, #00a8ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0, 168, 255, 0.45);
+            position: relative;
+        }
+        .ai-logo::after {
+            content: '';
+            position: absolute;
+            width: 96px;
+            height: 96px;
+            border: 2px dashed rgba(0, 168, 255, 0.6);
+            border-radius: 50%;
+            animation: spin 12s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .ai-logo svg {
+            width: 48px;
+            height: 48px;
+            fill: #ffffff;
+        }
+        h1 {
+            color: #1e3799;
+            margin: 5px 0;
+            font-size: 1.85em;
+            text-transform: uppercase;
+        }
+        .subtitle {
+            color: #57606f;
+            font-size: 1.05em;
+            font-weight: 500;
+        }
+        .part-header {
+            background: linear-gradient(90deg, #1e3799, #0984e3);
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-top: 25px;
+            margin-bottom: 18px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .sub-section-title {
+            background: #dfe6e9;
+            color: #1e3799;
+            padding: 10px 15px;
+            border-left: 5px solid #0984e3;
+            border-radius: 4px;
+            margin: 25px 0 15px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .student-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dcdde1;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .student-info div {
+            flex: 1;
+            min-width: 240px;
+        }
+        .student-info label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #2f3640;
+        }
+        .student-info input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        .student-info input:focus {
+            outline: none;
+            border-color: #0984e3;
+            box-shadow: 0 0 5px rgba(9, 132, 227, 0.3);
+        }
+        .question-card {
+            background: #ffffff;
+            border: 1px solid #e1e4e8;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            font-size: 1.05em;
+        }
+        .options label {
+            display: block;
+            padding: 9px 12px;
+            margin: 6px 0;
+            background: #f9fbfd;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .options label:hover {
+            background: #ebf3fa;
+            border-color: #0984e3;
+        }
+        .options input {
+            margin-right: 10px;
+        }
+        /* Bảng câu hỏi Đúng/Sai */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tf-table th, .tf-table td {
+            border: 1px solid #dcdde1;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .tf-table th {
+            background-color: #f1f2f6;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .tf-table td.center {
+            text-align: center;
+            width: 75px;
+        }
+        .tf-table tr:hover {
+            background-color: #f9fbfd;
+        }
+        .submit-container {
+            text-align: center;
+            margin-top: 35px;
+        }
+        .btn-submit {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.15em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background: #219653;
+        }
+        .btn-submit:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        /* Khung kết quả (Không cho xem lại đáp án) */
+        #result-box {
+            display: none;
+            background: #f4fbf7;
+            border: 2px solid #27ae60;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        #result-box h2 {
+            color: #1e3799;
+            margin-top: 0;
+            font-size: 1.7em;
+        }
+        .score-highlight {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+            font-size: 1.15em;
+        }
+        .stat-item {
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #dcdde1;
+            min-width: 180px;
+        }
+        .badge-pass {
+            background-color: #27ae60;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .badge-fail {
+            background-color: #c0392b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .btn-excel {
+            background: #107c41;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(16, 124, 65, 0.3);
+            transition: background 0.2s;
+        }
+        .btn-excel:hover {
+            background: #0b5a2f;
+        }
+        .lock-notice {
+            color: #7f8c8d;
+            font-style: italic;
+            font-size: 0.95em;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- TIÊU ĐỀ & LOGO AI -->
+    <div class="header-box">
+        <div class="ai-logo">
+            <svg viewBox="0 0 24 24">
+                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M11,2V5H13V2H11M11,19V22H13V19H11M2,11V13H5V11H2M19,11V13H22V11H19Z" />
+            </svg>
+        </div>
+        <h1>BÀI KIỂM TRA MÔN TRÍ TUỆ NHÂN TẠO (AI) - KHỐI 12</h1>
+        <div class="subtitle">Trường THPT Thanh Bình 2 | Trọng tâm: Làm chủ và Kiến tạo (60 câu hỏi đánh giá)</div>
+    </div>
+
+    <!-- PHẦN 1: THÔNG TIN HỌC SINH -->
+    <div class="part-header">PHẦN 1. THÔNG TIN HỌC SINH</div>
+    <div class="student-info">
+        <div>
+            <label for="studentName">Họ và tên học sinh: <span style="color:red">*</span></label>
+            <input type="text" id="studentName" placeholder="Nhập đầy đủ họ và tên (VD: Nguyễn Văn An)" required>
+        </div>
+        <div>
+            <label for="studentClass">Lớp: <span style="color:red">*</span></label>
+            <input type="text" id="studentClass" placeholder="Nhập tên lớp (VD: 12A1)" required>
+        </div>
+    </div>
+
+    <!-- PHẦN 2: NỘI DUNG CÂU HỎI -->
+    <div class="part-header">PHẦN 2. NỘI DUNG BÀI KIỂM TRA</div>
+    <form id="examForm">
+        <div class="sub-section-title">A. Trắc nghiệm nhiều phương án lựa chọn (50 câu – Mỗi câu đúng 0,12 điểm = 6,0 điểm)</div>
+        <div id="mcq-container"></div>
+
+        <div class="sub-section-title">B. Trắc nghiệm Đúng / Sai (10 câu tình huống – Mỗi ý đúng 0,1 điểm = 4,0 điểm)</div>
+        <div id="tf-container"></div>
+
+        <div class="submit-container">
+            <button type="button" id="btnSubmit" class="btn-submit" onclick="submitExam()">NỘP BÀI KIỂM TRA</button>
+        </div>
+    </form>
+
+    <!-- KẾT QUẢ SAU KHI NỘP BÀI (KHÔNG CHO XEM LẠI ĐÁP ÁN) -->
+    <div id="result-box">
+        <h2>KẾT QUẢ BÀI LÀM CỦA HỌC SINH</h2>
+        <p id="res-student-info" style="font-size: 1.15em;"></p>
+        <div class="score-highlight">Tổng điểm: <span id="res-total-score">0.00</span> / 10</div>
+        <div id="res-status-badge" style="margin-bottom: 15px;"></div>
+        
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div>Số câu / ý trả lời ĐÚNG</div>
+                <strong style="color: #27ae60; font-size: 1.4em;" id="res-correct">0</strong> / 90
+            </div>
+            <div class="stat-item">
+                <div>Số câu / ý trả lời SAI</div>
+                <strong style="color: #c0392b; font-size: 1.4em;" id="res-incorrect">0</strong> / 90
+            </div>
+        </div>
+
+        <div id="sync-status" style="margin: 15px auto; padding: 12px; border-radius: 6px; font-weight: bold; max-width: 600px; background: #fff3cd; color: #856404; border: 1px solid #ffeeba;">
+            ⏳ Đang tự động gửi kết quả về Google Sheet & Email giáo viên (tuantb2th@gmail.com)...
+        </div>
+        <button type="button" class="btn-excel" onclick="exportToExcel()">📊 Xuất Bảng Điểm Dự Phòng Sang Excel (.xls)</button>
+        <div class="lock-notice">Hệ thống đã khóa bài làm và ẩn đáp án để đảm bảo tính bảo mật của đề kiểm tra.</div>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu 50 câu trắc nghiệm 1 lựa chọn (Khối 12)
+    const rawMcqData = [
+        { q: "Vòng đời của một hệ thống trí tuệ nhân tạo (AI) đầy đủ thường bao gồm bao nhiêu giai đoạn cốt lõi?", opts: ["4 giai đoạn.", "5 giai đoạn.", "7 giai đoạn (Xác định vấn đề, Dữ liệu, Thiết kế/Huấn luyện, Kiểm thử, Triển khai, Giám sát, Kết thúc).", "3 giai đoạn."], correct: "7 giai đoạn (Xác định vấn đề, Dữ liệu, Thiết kế/Huấn luyện, Kiểm thử, Triển khai, Giám sát, Kết thúc)." },
+        { q: "Tại sao quyền kiểm soát của con người cần được thiết kế xuyên suốt vòng đời AI thay vì chỉ kiểm tra ở khâu cuối cùng?", opts: ["Vì khâu cuối cùng không có máy tính để kiểm tra.", "Vì các sai lệch về mục tiêu hoặc thiên kiến dữ liệu từ đầu sẽ lan truyền thành lỗi hệ thống khó sửa ở giai đoạn sau.", "Vì pháp luật cấm kiểm tra sản phẩm ở khâu cuối cùng.", "Vì mô hình AI sẽ tự động xóa dữ liệu nếu kiểm tra cuối cùng."], correct: "Vì các sai lệch về mục tiêu hoặc thiên kiến dữ liệu từ đầu sẽ lan truyền thành lỗi hệ thống khó sửa ở giai đoạn sau." },
+        { q: "Trong vòng đời hệ thống AI, 'Điểm kiểm soát' (Checkpoint) được hiểu là gì?", opts: ["Là thiết bị phần cứng dùng để đo nhiệt độ máy chủ.", "Là các mốc rà soát bắt buộc có bằng chứng xác minh để con người quyết định cho phép hệ thống đi tiếp, sửa lại hay dừng hẳn.", "Là mật khẩu đăng nhập của lập trình viên.", "Là giao diện hiển thị quảng cáo cho người dùng."], correct: "Là các mốc rà soát bắt buộc có bằng chứng xác minh để con người quyết định cho phép hệ thống đi tiếp, sửa lại hay dừng hẳn." },
+        { q: "Giai đoạn nào trong vòng đời AI tập trung vào việc theo dõi sự dịch chuyển dữ liệu (data drift) và phát hiện sự cố phát sinh khi người dùng thực tế sử dụng?", opts: ["Giai đoạn xác định bài toán.", "Giai đoạn chuẩn bị dữ liệu.", "Giai đoạn giám sát và bảo trì sau triển khai.", "Giai đoạn kết thúc/ngừng vận hành."], correct: "Giai đoạn giám sát và bảo trì sau triển khai." },
+        { q: "Khi một hệ thống AI hỗ trợ ra quyết định (ví dụ xét duyệt hồ sơ hoặc chấm điểm), mức độ tham gia cao nhất của AI là gì?", opts: ["Chỉ cung cấp thông tin thô.", "Đưa ra khuyến nghị để con người tự chọn.", "Quyết định có điều kiện (tự động xử lý trường hợp chuẩn, chuyển ngoại lệ cho người).", "Tự động hành động hoàn toàn mà không cần chờ con người phê duyệt trước."], correct: "Tự động hành động hoàn toàn mà không cần chờ con người phê duyệt trước." },
+        { q: "Khái niệm 'Trách nhiệm giải trình' (Accountability) trong quản trị hệ thống AI đòi hỏi điều gì?", opts: ["Cho phép đổ lỗi hoàn toàn cho thuật toán khi có tai nạn xảy ra.", "Xác định rõ cá nhân/tổ chức chịu trách nhiệm pháp lý, có khả năng truy vết lý do quyết định và có cơ chế khiếu nại, sửa sai.", "Giữ bí mật tuyệt đối mọi thông tin về nhà cung cấp phần mềm.", "Chỉ cần xin lỗi người dùng bằng lời nói mà không cần khắc phục hậu quả."], correct: "Xác định rõ cá nhân/tổ chức chịu trách nhiệm pháp lý, có khả năng truy vết lý do quyết định và có cơ chế khiếu nại, sửa sai." },
+        { q: "Đâu KHÔNG PHẢI là một trong 4 câu hỏi cốt lõi khi kiểm tra trách nhiệm giải trình của một quyết định có sự tham gia của AI?", opts: ["Ai là người phê duyệt và chịu trách nhiệm cuối cùng?", "Quyết định này dựa trên dữ liệu và tiêu chí nào?", "Mô hình AI này được viết bằng ngôn ngữ lập trình nào?", "Người bị ảnh hưởng có biết sự tham gia của AI và có quyền khiếu nại không?"], correct: "Mô hình AI này được viết bằng ngôn ngữ lập trình nào?" },
+        { q: "Hiện tượng 'Human-in-the-loop hình thức' (phê duyệt cho có lệ) xảy ra khi nào?", opts: ["Khi con người kiểm tra kỹ từng hồ sơ trước khi ký duyệt.", "Khi người vận hành bấm nút đồng ý hàng loạt theo gợi ý của AI mà không có thời gian hay dữ liệu để kiểm chứng thực chất.", "Khi hệ thống tắt hoàn toàn tính năng gợi ý của AI.", "Khi người dùng từ chối sử dụng phần mềm."], correct: "Khi người vận hành bấm nút đồng ý hàng loạt theo gợi ý của AI mà không có thời gian hay dữ liệu để kiểm chứng thực chất." },
+        { q: "Trong hệ sinh thái trách nhiệm của một sản phẩm AI, chủ thể nào chịu trách nhiệm thiết kế thuật toán an toàn, giảm thiểu thiên kiến và công bố giới hạn kỹ thuật?", opts: ["Người sử dụng cuối cùng.", "Nhà phát triển và cung cấp mô hình AI.", "Khách hàng mua hàng trực tuyến.", "Học sinh sử dụng ứng dụng tra cứu."], correct: "Nhà phát triển và cung cấp mô hình AI." },
+        { q: "Khi một nhà trường triển khai hệ thống AI giám sát thi trực tuyến và hệ thống đánh dấu nhầm một học sinh vi phạm quy chế, ai phải chịu trách nhiệm giải trình trực tiếp trước học sinh và phụ huynh?", opts: ["Chính phần mềm AI đó.", "Ban giám hiệu / Hội đồng thi của nhà trường (đơn vị triển khai và ra quyết định).", "Công ty cung cấp đường truyền Internet.", "Nhà sản xuất màn hình máy tính."], correct: "Ban giám hiệu / Hội đồng thi của nhà trường (đơn vị triển khai và ra quyết định)." },
+        { q: "Hành động nào sau đây thể hiện trách nhiệm của công dân số khi phát hiện một video hoặc tin tức giả mạo do AI tạo ra (Deepfake) trên mạng xã hội?", opts: ["Chia sẻ ngay lập tức lên nhóm lớp để mọi người cùng bàn tán.", "Dừng lại, không khuếch tán, kiểm chứng qua nguồn tin chính thống và sử dụng tính năng báo cáo vi phạm.", "Tải về máy và chỉnh sửa thêm cho kịch tính.", "Bình luận xúc phạm người xuất hiện trong video."], correct: "Dừng lại, không khuếch tán, kiểm chứng qua nguồn tin chính thống và sử dụng tính năng báo cáo vi phạm." },
+        { q: "Tại sao việc lưu giữ nhật ký vận hành (Audit Log) lại quan trọng đối với trách nhiệm giải trình?", opts: ["Giúp làm đầy dung lượng ổ cứng máy chủ nhanh hơn.", "Cung cấp bằng chứng khách quan để truy vết dữ liệu đầu vào, phiên bản mô hình và người phê duyệt khi xảy ra tranh chấp.", "Giúp tăng tốc độ xử lý của card đồ họa.", "Thay thế hoàn toàn vai trò của luật sư."], correct: "Cung cấp bằng chứng khách quan để truy vết dữ liệu đầu vào, phiên bản mô hình và người phê duyệt khi xảy ra tranh chấp." },
+        { q: "Giai đoạn 'Kết thúc / Ngừng vận hành' (Decommissioning) trong vòng đời AI cần lưu ý vấn đề gì nhất?", opts: ["Xóa bỏ hoặc lưu trữ an toàn dữ liệu người dùng theo đúng quy định pháp luật, tránh rò rỉ dữ liệu cũ.", "Bán toàn bộ dữ liệu cá nhân của người dùng cho bên thứ ba.", "Bỏ mặc máy chủ chạy tự do không ai quản lý.", "Công khai toàn bộ mật khẩu hệ thống lên mạng."], correct: "Xóa bỏ hoặc lưu trữ an toàn dữ liệu người dùng theo đúng quy định pháp luật, tránh rò rỉ dữ liệu cũ." },
+        { q: "Một hệ thống AI chẩn đoán y tế đưa ra gợi ý phác đồ điều trị. Cách vận hành nào đảm bảo đúng nguyên tắc 'Con người làm chủ'?", opts: ["Hệ thống tự động gửi đơn thuốc cho bệnh nhân mà không cần bác sĩ xem.", "Bác sĩ xem xét gợi ý của AI cùng các chỉ số xét nghiệm thực tế, tự quyết định đơn thuốc và ký tên chịu trách nhiệm.", "Bác sĩ ký sẵn vào giấy trắng để AI tự điền kết quả.", "Bệnh nhân tự chỉnh sửa thông số thuật toán của AI."], correct: "Bác sĩ xem xét gợi ý của AI cùng các chỉ số xét nghiệm thực tế, tự quyết định đơn thuốc và ký tên chịu trách nhiệm." },
+        { q: "Yếu tố nào quyết định mức độ khắt khe của các điểm kiểm soát (Checkpoint) trong một dự án AI?", opts: ["Màu sắc giao diện của ứng dụng.", "Mức độ rủi ro và tầm ảnh hưởng của quyết định AI đến quyền lợi, sức khỏe, an toàn của con người.", "Số lượng nhân viên văn phòng của công ty.", "Giá bán của chiếc máy tính dùng để lập trình."], correct: "Mức độ rủi ro và tầm ảnh hưởng của quyết định AI đến quyền lợi, sức khỏe, an toàn của con người." },
+        { q: "Khung đạo đức thiết kế và phát triển hệ thống AI thường dựa trên 6 nguyên tắc nền tảng nào?", opts: ["Nhanh, Rẻ, Đẹp, Mạnh, Tự động, Bí mật.", "An toàn, Công bằng, Minh bạch, Tôn trọng quyền riêng tư, Trách nhiệm, Lợi ích xã hội.", "Lợi nhuận, Độc quyền, Tốc độ, Quy mô, Tự do, Cạnh tranh.", "Đơn giản, Gọn nhẹ, Phổ biến, Miễn phí, Đa năng, Hiện đại."], correct: "An toàn, Công bằng, Minh bạch, Tôn trọng quyền riêng tư, Trách nhiệm, Lợi ích xã hội." },
+        { q: "Nguyên tắc 'Minh bạch và Giải thích được' (Transparency & Explainability) yêu cầu điều gì đối với một hệ thống AI?", opts: ["Phải công khai toàn bộ mã nguồn bí mật kinh doanh của công ty.", "Người dùng phải được biết khi đang tương tác với AI/nội dung do AI tạo ra và hiểu được các tiêu chí chính dẫn đến quyết định của hệ thống.", "Hệ thống không được phép sử dụng bất kỳ thuật toán học máy nào.", "Giao diện phần mềm phải có nền màu trắng trong suốt."], correct: "Người dùng phải được biết khi đang tương tác với AI/nội dung do AI tạo ra và hiểu được các tiêu chí chính dẫn đến quyết định của hệ thống." },
+        { q: "Thiên kiến thuật toán (Algorithmic Bias) thường bắt nguồn chủ yếu từ nguyên nhân nào?", opts: ["Do dây cáp mạng bị lỏng.", "Do dữ liệu huấn luyện thiếu tính đại diện, mất cân bằng hoặc phản ánh sẵn các định kiến xã hội trong quá khứ.", "Do màn hình máy tính có độ phân giải thấp.", "Do người dùng gõ bàn phím quá nhanh."], correct: "Do dữ liệu huấn luyện thiếu tính đại diện, mất cân bằng hoặc phản ánh sẵn các định kiến xã hội trong quá khứ." },
+        { q: "Một hệ thống AI tuyển dụng tự động loại bỏ hồ sơ của ứng viên nữ cho các vị trí kỹ thuật vì dữ liệu lịch sử 10 năm trước của công ty đa số là nam giới. Đây là ví dụ điển hình của việc vi phạm nguyên tắc nào?", opts: ["Nguyên tắc tiết kiệm điện năng.", "Nguyên tắc Công bằng và không phân biệt đối xử.", "Nguyên tắc bảo mật mật khẩu.", "Nguyên tắc tối ưu hóa bộ nhớ."], correct: "Nguyên tắc Công bằng và không phân biệt đối xử." },
+        { q: "Trong thiết kế hệ thống AI, 'Sự đánh đổi đạo đức' (Ethical Trade-off) xảy ra khi nào?", opts: ["Khi nhóm phát triển bán sản phẩm lấy tiền.", "Khi việc tối ưu hóa một nguyên tắc (ví dụ: thu thập nhiều dữ liệu để tăng độ chính xác) có nguy cơ làm suy giảm một nguyên tắc khác (ví dụ: quyền riêng tư).", "Khi máy tính bị hết pin giữa chừng.", "Khi người dùng đổi mật khẩu tài khoản."], correct: "Khi việc tối ưu hóa một nguyên tắc (ví dụ: thu thập nhiều dữ liệu để tăng độ chính xác) có nguy cơ làm suy giảm một nguyên tắc khác (ví dụ: quyền riêng tư)." },
+        { q: "Biện pháp kỹ thuật nào sau đây giúp giải quyết xung đột giữa nhu cầu phân tích dữ liệu học tập và nguyên tắc 'Tôn trọng quyền riêng tư'?", opts: ["Công khai họ tên, số điện thoại và điểm số của tất cả học sinh lên trang chủ.", "Ẩn danh hóa dữ liệu (loại bỏ tên, mã định danh) và chỉ thu thập các trường dữ liệu tối thiểu cần thiết.", "Lưu trữ dữ liệu trên các trang web không có mật khẩu bảo vệ.", "Bắt buộc học sinh nộp cả mật khẩu email cá nhân."], correct: "Ẩn danh hóa dữ liệu (loại bỏ tên, mã định danh) và chỉ thu thập các trường dữ liệu tối thiểu cần thiết." },
+        { q: "Trong quản trị rủi ro AI, mức độ rủi ro của một sự cố được xác định dựa trên hai yếu tố chính nào?", opts: ["Chi phí mua phần mềm và thời gian cài đặt.", "Khả năng xảy ra sự cố (xác suất) và Mức độ nghiêm trọng của hậu quả nếu sự cố xảy ra.", "Số lượng người lập trình và số dòng mã lệnh.", "Tốc độ Internet và dung lượng RAM."], correct: "Khả năng xảy ra sự cố (xác suất) và Mức độ nghiêm trọng của hậu quả nếu sự cố xảy ra." },
+        { q: "Ứng dụng AI nào sau đây thuộc nhóm có mức độ rủi ro CAO, đòi hỏi sự giám sát cực kỳ chặt chẽ của con người và pháp luật?", opts: ["AI gợi ý danh sách bài hát giải trí.", "AI lọc thư rác quảng cáo thông thường.", "AI hỗ trợ chẩn đoán ung thư hoặc chấm điểm tín dụng/tuyển dụng.", "AI tạo hình nền phong cảnh cho điện thoại."], correct: "AI hỗ trợ chẩn đoán ung thư hoặc chấm điểm tín dụng/tuyển dụng." },
+        { q: "Để chuyển hóa các nguyên tắc đạo đức từ 'khẩu hiệu suông' thành 'quyết định kỹ thuật', nhóm phát triển cần làm gì?", opts: ["In 6 nguyên tắc đạo đức treo lên tường phòng làm việc.", "Biến mỗi nguyên tắc thành các câu hỏi kiểm tra thiết kế cụ thể, tiêu chí đo lường và bằng chứng kiểm thử trước khi phát hành.", "Chỉ cần nhắc nhở nhân viên bằng lời nói mỗi sáng.", "Giao cho bộ phận marketing viết lời quảng cáo thật hay."], correct: "Biến mỗi nguyên tắc thành các câu hỏi kiểm tra thiết kế cụ thể, tiêu chí đo lường và bằng chứng kiểm thử trước khi phát hành." },
+        { q: "Nguyên tắc 'Lợi ích xã hội và Bền vững' đòi hỏi hệ thống AI phải hướng tới điều gì?", opts: ["Tối đa hóa doanh thu bằng mọi giá kể cả gây nghiện cho người dùng.", "Phục vụ sự phát triển toàn diện của con người, bảo vệ môi trường, tiết kiệm tài nguyên tính toán và không làm gia tăng bất bình đẳng.", "Thay thế hoàn toàn lao động con người trong mọi lĩnh vực.", "Chỉ phục vụ nhóm khách hàng giàu có ở các đô thị lớn."], correct: "Phục vụ sự phát triển toàn diện của con người, bảo vệ môi trường, tiết kiệm tài nguyên tính toán và không làm gia tăng bất bình đẳng." },
+        { q: "Việc gắn nhãn cảnh báo 'Nội dung này được tạo ra bởi Trí tuệ nhân tạo' trên các hình ảnh/bài viết tổng hợp là hành động thực thi nguyên tắc nào?", opts: ["Nguyên tắc Minh bạch.", "Nguyên tắc Bảo mật phần cứng.", "Nguyên tắc Tối ưu hóa tốc độ.", "Nguyên tắc Cạnh tranh thương mại."], correct: "Nguyên tắc Minh bạch." },
+        { q: "Khi phát hiện mô hình AI sau khi triển khai có dấu hiệu phân biệt đối xử với người dùng ở vùng nông thôn (tỷ lệ nhận diện sai cao hơn thành thị), giải pháp khắc phục căn bản nhất là gì?", opts: ["Tắt tính năng báo lỗi của người dùng nông thôn.", "Bổ sung dữ liệu huấn luyện đa dạng, đại diện đầy đủ cho đặc trưng của người dùng vùng nông thôn và huấn luyện/tinh chỉnh lại mô hình.", "Cấm người dùng ở nông thôn truy cập ứng dụng.", "Tăng giá cước sử dụng dịch vụ."], correct: "Bổ sung dữ liệu huấn luyện đa dạng, đại diện đầy đủ cho đặc trưng của người dùng vùng nông thôn và huấn luyện/tinh chỉnh lại mô hình." },
+        { q: "Ai là người cần tham gia vào quá trình đánh giá đạo đức và rủi ro của một sản phẩm AI giáo dục?", opts: ["Chỉ duy nhất lập trình viên viết code.", "Nhóm đa ngành gồm: Kỹ sư AI, giáo viên, chuyên gia tâm lý/đạo đức và đại diện học sinh/phụ huynh.", "Chỉ nhân viên bảo vệ trường học.", "Chỉ nhân viên bán hàng."], correct: "Nhóm đa ngành gồm: Kỹ sư AI, giáo viên, chuyên gia tâm lý/đạo đức và đại diện học sinh/phụ huynh." },
+        { q: "Trong kỹ thuật viết câu lệnh nâng cao (Prompt Engineering), cấu trúc chuẩn gồm 5 thành phần cốt lõi nào?", opts: ["Chào hỏi, Khen ngợi, Đặt câu hỏi, Cảm ơn, Tạm biệt.", "Vai trò (Role), Bối cảnh (Context), Nhiệm vụ (Task), Ràng buộc (Constraints), Định dạng đầu ra (Output Format).", "Tên phần mềm, Dung lượng, Giá tiền, Ngày sản xuất, Hạn sử dụng.", "Tiêu đề, Mở bài, Thân bài, Kết bài, Tài liệu tham khảo."], correct: "Vai trò (Role), Bối cảnh (Context), Nhiệm vụ (Task), Ràng buộc (Constraints), Định dạng đầu ra (Output Format)." },
+        { q: "Kỹ thuật 'Chain-of-Thought' (Chuỗi tư duy / Chia nhỏ nhiệm vụ) trong Prompting có tác dụng gì?", opts: ["Làm cho câu trả lời của AI ngắn gọn chỉ còn 1 từ.", "Yêu cầu mô hình phân tích và giải quyết vấn đề từng bước trung gian một cách logic, giúp giảm sai sót ở các bài toán suy luận phức tạp.", "Xóa toàn bộ bộ nhớ đệm của trình duyệt web.", "Tự động dịch văn bản sang tiếng Latinh."], correct: "Yêu cầu mô hình phân tích và giải quyết vấn đề từng bước trung gian một cách logic, giúp giảm sai sót ở các bài toán suy luận phức tạp." },
+        { q: "Kỹ thuật 'Few-shot Prompting' được hiểu là gì?", opts: ["Đưa ra một câu hỏi không có bất kỳ ví dụ nào.", "Cung cấp cho mô hình một vài ví dụ mẫu (cặp đầu vào – đầu ra mong muốn) ngay trong câu lệnh để AI học theo đúng phong cách và định dạng.", "Chỉ cho phép AI trả lời tối đa 3 lần.", "Sử dụng hình ảnh thay thế hoàn toàn chữ viết."], correct: "Cung cấp cho mô hình một vài ví dụ mẫu (cặp đầu vào – đầu ra mong muốn) ngay trong câu lệnh để AI học theo đúng phong cách và định dạng." },
+        { q: "Hiện tượng 'Ảo giác' (Hallucination) của Mô hình ngôn ngữ lớn (LLM) là gì?", opts: ["Mô hình bị hỏng màn hình hiển thị màu sắc sai lệch.", "Mô hình tự tin sinh ra những thông tin, số liệu hoặc trích dẫn hoàn toàn bịa đặt, không có thật nhưng nghe rất thuyết phục.", "Mô hình từ chối trả lời mọi câu hỏi của người dùng.", "Mô hình tự động tắt nguồn máy tính."], correct: "Mô hình tự tin sinh ra những thông tin, số liệu hoặc trích dẫn hoàn toàn bịa đặt, không có thật nhưng nghe rất thuyết phục." },
+        { q: "Giải pháp kỹ thuật nào được sử dụng phổ biến nhất hiện nay để chống ảo giác và giúp LLM trả lời chính xác dựa trên kho tài liệu nội bộ của một trường học/doanh nghiệp?", opts: ["Tăng độ sáng màn hình máy tính.", "Kỹ thuật RAG (Retrieval-Augmented Generation – Sinh nội dung tăng cường bằng truy xuất).", "Cài đặt lại hệ điều hành Windows.", "Nén tệp tin văn bản thành định dạng ZIP."], correct: "Kỹ thuật RAG (Retrieval-Augmented Generation – Sinh nội dung tăng cường bằng truy xuất)." },
+        { q: "Quy trình hoạt động cơ bản của một hệ thống RAG gồm những bước chính nào?", opts: ["Xóa dữ liệu -> Huấn luyện lại từ đầu -> Xuất bản.", "Người dùng đặt câu hỏi -> Hệ thống truy hồi các đoạn tài liệu liên quan từ kho tri thức -> Đưa câu hỏi kèm đoạn tài liệu vào LLM -> Sinh câu trả lời có trích dẫn.", "Dịch câu hỏi sang tiếng Anh -> Tìm kiếm trên mạng xã hội -> Trả lời ngẫu nhiên.", "Chụp ảnh màn hình -> Gửi email cho quản trị viên -> Chờ phản hồi."], correct: "Người dùng đặt câu hỏi -> Hệ thống truy hồi các đoạn tài liệu liên quan từ kho tri thức -> Đưa câu hỏi kèm đoạn tài liệu vào LLM -> Sinh câu trả lời có trích dẫn." },
+        { q: "Trong hệ thống RAG, tại sao phải thực hiện bước 'Chia nhỏ văn bản' (Chunking) trước khi lưu vào cơ sở dữ liệu véc-tơ?", opts: ["Vì máy tính không thể đọc được tệp tin lớn hơn 1KB.", "Để dễ dàng tìm kiếm và trích xuất chính xác những đoạn thông tin liên quan nhất đến câu hỏi, đồng thời không vượt quá giới hạn cửa sổ ngữ cảnh của LLM.", "Để làm cho văn bản trở nên khó đọc đối với người lạ.", "Để giảm dung lượng ổ cứng xuống bằng không."], correct: "Để dễ dàng tìm kiếm và trích xuất chính xác những đoạn thông tin liên quan nhất đến câu hỏi, đồng thời không vượt quá giới hạn cửa sổ ngữ cảnh của LLM." },
+        { q: "Thành phần 'System Instruction' (Hướng dẫn hệ thống) trong cấu hình một trợ lý AI có chức năng gì?", opts: ["Là câu hỏi ngẫu nhiên của người dùng ở cuối cuộc trò chuyện.", "Là tập hợp các quy tắc nền tảng định hình vai trò, giọng điệu, giới hạn an toàn và nguyên tắc hành xử xuyên suốt của trợ lý AI.", "Là thông báo lỗi khi mất kết nối mạng.", "Là nút tắt nguồn ứng dụng."], correct: "Là tập hợp các quy tắc nền tảng định hình vai trò, giọng điệu, giới hạn an toàn và nguyên tắc hành xử xuyên suốt của trợ lý AI." },
+        { q: "Sự khác biệt cốt lõi giữa một Chatbot hỏi – đáp thông thường và một 'AI Agent' (Tác nhân AI) là gì?", opts: ["Chatbot thông thường chỉ phản hồi thụ động từng lượt; AI Agent có khả năng tự lập kế hoạch, phân rã mục tiêu, sử dụng công cụ (tra cứu, tính toán, gọi API) và thực thi chuỗi hành động nhiều bước tự chủ.", "Chatbot chạy trên điện thoại, còn AI Agent chỉ chạy trên siêu máy tính.", "Chatbot miễn phí, còn AI Agent luôn mất phí.", "Không có bất kỳ sự khác biệt nào giữa hai khái niệm này."], correct: "Chatbot thông thường chỉ phản hồi thụ động từng lượt; AI Agent có khả năng tự lập kế hoạch, phân rã mục tiêu, sử dụng công cụ (tra cứu, tính toán, gọi API) và thực thi chuỗi hành động nhiều bước tự chủ." },
+        { q: "Trong kiến trúc 8 thành phần của một hệ thống AI Agent hướng nghiệp cho học sinh, thành phần nào đóng vai trò ngăn chặn AI đưa ra quyết định thay con người?", opts: ["Giao diện người dùng (UI).", "Cơ sở dữ liệu điểm chuẩn.", "Điểm kiểm soát và quyền quyết định của con người (Human-in-command / Checkpoint).", "Bộ chuyển đổi văn bản thành giọng nói."], correct: "Điểm kiểm soát và quyền quyết định của con người (Human-in-command / Checkpoint)." },
+        { q: "Khi thiết kế một AI Agent hỗ trợ học sinh ôn thi, ràng buộc nào sau đây thể hiện đúng nguyên tắc sư phạm?", opts: ["Cung cấp ngay đáp án cuối cùng để học sinh chép cho nhanh.", "Chỉ đưa ra gợi ý phương pháp, đặt câu hỏi dẫn dắt từng bước và yêu cầu học sinh tự giải trước khi đối chiếu kết quả.", "Tự động đăng nhập vào tài khoản thi của học sinh để làm bài hộ.", "Từ chối giải thích khi học sinh làm sai."], correct: "Chỉ đưa ra gợi ý phương pháp, đặt câu hỏi dẫn dắt từng bước và yêu cầu học sinh tự giải trước khi đối chiếu kết quả." },
+        { q: "Trong kỹ thuật Prompting, tham số 'Temperature' (Nhiệt độ) ảnh hưởng như thế nào đến đầu ra của mô hình ngôn ngữ?", opts: ["Làm thay đổi nhiệt độ vật lý của CPU máy tính.", "Điều chỉnh mức độ ngẫu nhiên và sáng tạo: Temperature thấp (gần 0) cho câu trả lời ổn định, bám sát sự thật; Temperature cao cho câu trả lời đa dạng, sáng tạo hơn.", "Quyết định tốc độ tải trang web.", "Giới hạn số lượng người dùng truy cập cùng lúc."], correct: "Điều chỉnh mức độ ngẫu nhiên và sáng tạo: Temperature thấp (gần 0) cho câu trả lời ổn định, bám sát sự thật; Temperature cao cho câu trả lời đa dạng, sáng tạo hơn." },
+        { q: "Khi sử dụng kỹ thuật RAG để xây dựng Chatbot tra cứu nội quy nhà trường, nguyên tắc bảo mật dữ liệu nào cần được tuân thủ tuyệt đối?", opts: ["Nạp toàn bộ danh sách số điện thoại, số căn cước công dân và địa chỉ nhà của giáo viên, học sinh vào kho tri thức chung.", "Chỉ nạp các văn bản quy chế, nội quy công khai; tuyệt đối loại bỏ dữ liệu cá nhân nhạy cảm khỏi kho tri thức.", "Cho phép bất kỳ ai cũng có thể tự ý sửa đổi nội dung kho tri thức.", "Công khai khóa API (API Key) lên mạng xã hội."], correct: "Chỉ nạp các văn bản quy chế, nội quy công khai; tuyệt đối loại bỏ dữ liệu cá nhân nhạy cảm khỏi kho tri thức." },
+        { q: "Lỗi 'Truy hồi' (Retrieval Failure) trong hệ thống RAG xảy ra khi nào?", opts: ["Khi kho tri thức có chứa thông tin đúng nhưng hệ thống tìm kiếm không lấy ra được đoạn văn bản đó để cung cấp cho LLM.", "Khi người dùng gõ sai chính tả tên của mình.", "Khi loa máy tính bị hỏng không phát ra âm thanh.", "Khi bàn phím bị kẹt phím Enter."], correct: "Khi kho tri thức có chứa thông tin đúng nhưng hệ thống tìm kiếm không lấy ra được đoạn văn bản đó để cung cấp cho LLM." },
+        { q: "Nếu một AI Agent được giao nhiệm vụ 'Lập kế hoạch ôn tập 4 tuần cho kỳ thi tốt nghiệp', bước đầu tiên trong quy trình suy luận của Agent thường là gì?", opts: ["In ngay ra giấy 100 đề thi thử.", "Phân tích mục tiêu, thu thập thông tin đầu vào (các môn thi, lực học hiện tại, quỹ thời gian) và chia nhỏ mục tiêu thành lộ trình từng tuần.", "Xóa toàn bộ tài liệu học tập cũ của học sinh.", "Gửi email thông báo nghỉ học cho giáo viên."], correct: "Phân tích mục tiêu, thu thập thông tin đầu vào (các môn thi, lực học hiện tại, quỹ thời gian) và chia nhỏ mục tiêu thành lộ trình từng tuần." },
+        { q: "Đâu là ưu điểm lớn nhất của việc sử dụng ràng buộc định dạng đầu ra (Output Format Constraints) như yêu cầu trả về dạng bảng Markdown hoặc JSON?", opts: ["Làm cho câu trả lời dài hơn gấp 10 lần.", "Giúp thông tin có cấu trúc rõ ràng, dễ đọc, dễ kiểm chứng và có thể kết nối tự động với các phần mềm khác.", "Giúp mô hình không cần sử dụng Internet.", "Làm giảm độ chính xác của thông tin."], correct: "Giúp thông tin có cấu trúc rõ ràng, dễ đọc, dễ kiểm chứng và có thể kết nối tự động với các phần mềm khác." },
+        { q: "Khi kiểm thử (Testing) một trợ lý AI trước khi đưa vào sử dụng trong trường học, việc nhập các 'câu hỏi bẫy' (nằm ngoài phạm vi tài liệu hoặc mang tính định kiến) nhằm mục đích gì?", opts: ["Để làm hỏng máy chủ của nhà trường.", "Để kiểm tra xem AI có tuân thủ ranh giới an toàn, biết từ chối khi thiếu thông tin và không bịa đặt (ảo giác) hay không.", "Để chứng minh rằng con người thông minh hơn máy tính.", "Để kéo dài thời gian thực hành cho hết tiết."], correct: "Để kiểm tra xem AI có tuân thủ ranh giới an toàn, biết từ chối khi thiếu thông tin và không bịa đặt (ảo giác) hay không." },
+        { q: "Trong hệ thống AI Agent đa tác vụ, khái niệm 'Tool Use / Function Calling' (Sử dụng công cụ) có nghĩa là gì?", opts: ["AI tự động cầm tua-vít để sửa chữa phần cứng máy tính.", "Khả năng mô hình AI tự nhận biết khi nào cần gọi các công cụ bên ngoài (như máy tính bỏ túi, tra cứu cơ sở dữ liệu, xem dự báo thời tiết) để lấy dữ liệu chính xác trước khi trả lời.", "Người dùng phải tự tính toán bằng tay rồi nhập kết quả cho AI.", "AI chỉ được phép sử dụng duy nhất một phần mềm soạn thảo văn bản."], correct: "Khả năng mô hình AI tự nhận biết khi nào cần gọi các công cụ bên ngoài (như máy tính bỏ túi, tra cứu cơ sở dữ liệu, xem dự báo thời tiết) để lấy dữ liệu chính xác trước khi trả lời." },
+        { q: "Phương pháp 'Tinh chỉnh mô hình' (Fine-tuning) khác với 'RAG' ở điểm cơ bản nào?", opts: ["Fine-tuning cập nhật trực tiếp trọng số bên trong mô hình để học phong cách/kỹ năng chuyên biệt; RAG giữ nguyên trọng số mô hình và bổ sung tri thức động từ kho tài liệu bên ngoài.", "Fine-tuning không cần dữ liệu, còn RAG cần hàng triệu bức ảnh.", "RAG chỉ dùng cho âm thanh, còn Fine-tuning chỉ dùng cho video.", "Hai phương pháp này hoàn toàn giống hệt nhau."], correct: "Fine-tuning cập nhật trực tiếp trọng số bên trong mô hình để học phong cách/kỹ năng chuyên biệt; RAG giữ nguyên trọng số mô hình và bổ sung tri thức động từ kho tài liệu bên ngoài." },
+        { q: "Để đánh giá chất lượng của một hệ thống AI Agent hỗ trợ học sinh, tiêu chí nào sau đây là quan trọng nhất về mặt giáo dục?", opts: ["Tốc độ sinh chữ nhanh đến mức học sinh không kịp đọc.", "Độ chính xác của kiến thức, tính minh bạch nguồn trích dẫn và khả năng kích thích tư duy tự học của học sinh.", "Giao diện có nhiều hiệu ứng nhấp nháy bắt mắt.", "Có thể làm thay 100% bài tập về nhà cho học sinh."], correct: "Độ chính xác của kiến thức, tính minh bạch nguồn trích dẫn và khả năng kích thích tư duy tự học của học sinh." },
+        { q: "Khi triển khai dự án AI tại trường học với điều kiện hạ tầng máy tính phổ thông, giải pháp công nghệ nào là hợp lý và bền vững nhất?", opts: ["Yêu cầu mỗi học sinh tự mua một siêu máy tính cá nhân.", "Tận dụng các nền tảng đám mây giáo dục, công cụ No-code/Low-code và tối ưu hóa Prompt/RAG gọn nhẹ.", "Huấn luyện lại từ đầu một mô hình ngôn ngữ lớn hàng trăm tỷ tham số trên máy tính phòng thực hành.", "Không triển khai bất kỳ hoạt động thực hành nào."], correct: "Tận dụng các nền tảng đám mây giáo dục, công cụ No-code/Low-code và tối ưu hóa Prompt/RAG gọn nhẹ." },
+        { q: "Thông điệp xuyên suốt của chương trình Giáo dục Trí tuệ nhân tạo lớp 12 ('Làm chủ và Kiến tạo') là gì?", opts: ["Học sinh phải thuộc lòng tất cả các công thức toán học của mạng nơ-ron sâu.", "Học sinh biết cách thiết kế giải pháp, kiểm soát vòng đời, quản trị rủi ro đạo đức và làm chủ công cụ AI để kiến tạo giá trị nhân văn cho cộng đồng.", "AI sẽ thay thế hoàn toàn vai trò sáng tạo của con người trong tương lai gần.", "Chỉ những người làm nghề lập trình mới cần học về đạo đức AI."], correct: "Học sinh biết cách thiết kế giải pháp, kiểm soát vòng đời, quản trị rủi ro đạo đức và làm chủ công cụ AI để kiến tạo giá trị nhân văn cho cộng đồng." }
+    ];
+
+    // Dữ liệu 10 câu Đúng / Sai (40 ý)
+    const tfData = [
+        {
+            stem: "Tình huống 1 (Vòng đời AI & Điểm kiểm soát): Một trường THPT triển khai dự án xây dựng hệ thống AI dự báo sớm học sinh có nguy cơ bỏ học hoặc sa sút học lực dựa trên dữ liệu chuyên cần, điểm kiểm tra và mức độ tham gia hoạt động lớp.",
+            items: [
+                { text: "a) Việc kiểm soát của con người chỉ cần thực hiện một lần duy nhất vào ngày phần mềm chính thức ra mắt.", ans: "S" },
+                { text: "b) Dữ liệu huấn luyện nếu chỉ lấy từ một nhóm lớp chọn sẽ dễ gây ra sai lệch (thiên kiến) khi áp dụng cho toàn trường.", ans: "Đ" },
+                { text: "c) Hệ thống AI chỉ nên đóng vai trò cảnh báo sớm để giáo viên chủ nhiệm tìm hiểu hoàn cảnh thực tế, không được tự động kỷ luật học sinh.", ans: "Đ" },
+                { text: "d) Sau khi triển khai, nhà trường cần định kỳ rà soát lại độ chính xác của mô hình vì thói quen và điều kiện học tập của học sinh thay đổi theo từng năm.", ans: "Đ" }
+            ]
+        },
+        {
+            stem: "Tình huống 2 (Trách nhiệm giải trình trong hệ sinh thái AI): Một doanh nghiệp sử dụng phần mềm AI tự động chấm điểm và sàng lọc hồ sơ ứng viên xin việc. Một ứng viên có năng lực tốt bị hệ thống loại bỏ ngay từ vòng đầu mà không rõ lý do.",
+            items: [
+                { text: "a) Doanh nghiệp có thể trả lời ứng viên rằng 'máy tính tự loại nên công ty không chịu trách nhiệm'.", ans: "S" },
+                { text: "b) Trách nhiệm giải trình đòi hỏi đơn vị sử dụng AI phải giải thích được các tiêu chí chính dẫn đến quyết định loại hồ sơ.", ans: "Đ" },
+                { text: "c) Hệ thống cần có cơ chế cho phép ứng viên khiếu nại và được chuyên viên nhân sự xem xét lại hồ sơ một cách thủ công.", ans: "Đ" },
+                { text: "d) Nhà phát triển phần mềm AI hoàn toàn vô can nếu thuật toán của họ chứa lỗi phân biệt đối xử nghiêm trọng.", ans: "S" }
+            ]
+        },
+        {
+            stem: "Tình huống 3 (6 Nguyên tắc đạo đức & Đánh đổi thiết kế): Nhóm học sinh lớp 12 thiết kế ứng dụng 'Trợ lý AI Tư vấn tâm lý học đường' cho học sinh trong trường.",
+            items: [
+                { text: "a) Để tăng độ chính xác khi tư vấn, nhóm nên công khai toàn bộ nội dung tâm sự và họ tên học sinh lên bảng tin của trường.", ans: "S" },
+                { text: "b) Việc ẩn danh hóa người dùng và mã hóa lịch sử trò chuyện giúp đảm bảo nguyên tắc tôn trọng quyền riêng tư.", ans: "Đ" },
+                { text: "c) Khi học sinh nhập các từ khóa liên quan đến hành vi tự gây hại, AI phải kích hoạt điểm chặn an toàn để kết nối ngay với chuyên gia tâm lý hoặc giáo viên.", ans: "Đ" },
+                { text: "d) Hệ thống phải thông báo rõ ngay từ màn hình chào mừng rằng người dùng đang trò chuyện với AI chứ không phải bác sĩ thật.", ans: "Đ" }
+            ]
+        },
+        {
+            stem: "Tình huống 4 (Kỹ thuật Prompt nâng cao): Bạn Nam muốn sử dụng một mô hình ngôn ngữ lớn (LLM) để lập kế hoạch ôn tập môn Tin học lớp 12 trong 2 tuần cuối trước kỳ thi.",
+            items: [
+                { text: "a) Câu lệnh 'Lập lịch ôn tập Tin học cho tôi' sẽ cho kết quả sát thực tế hơn so với câu lệnh nêu rõ trình độ hiện tại, số giờ học mỗi ngày và định dạng bảng.", ans: "S" },
+                { text: "b) Việc gán vai trò (Role) như 'Bạn là giáo viên Tin học THPT giàu kinh nghiệm' giúp AI định hướng giọng văn và phương pháp sư phạm phù hợp hơn.", ans: "Đ" },
+                { text: "c) Kỹ thuật chia nhỏ nhiệm vụ (Chain-of-Thought) yêu cầu AI phân tích từng chuyên đề trọng tâm trước khi phân bổ thời gian vào lịch biểu.", ans: "Đ" },
+                { text: "d) Sau khi AI tạo ra lịch ôn tập, Nam cần tự rà soát và điều chỉnh lại cho phù hợp với lịch thi thực tế của bản thân.", ans: "Đ" }
+            ]
+        },
+        {
+            stem: "Tình huống 5 (Cơ chế RAG chống ảo giác): Tổ Tin học của trường xây dựng Chatbot hỏi đáp về Quy chế tuyển sinh Đại học và Nội quy nhà trường bằng kỹ thuật RAG (Retrieval-Augmented Generation).",
+            items: [
+                { text: "a) Kỹ thuật RAG giúp mô hình AI tự động cập nhật lại toàn bộ trọng số mạng nơ-ron mỗi khi có văn bản mới.", ans: "S" },
+                { text: "b) Khi học sinh hỏi một quy định không hề có trong kho tài liệu đã nạp, hệ thống RAG được cấu hình tốt sẽ trả lời 'Không tìm thấy thông tin trong tài liệu' thay vì tự bịa ra.", ans: "Đ" },
+                { text: "c) Việc chia nhỏ văn bản (Chunking) hợp lý giúp hệ thống truy hồi đúng điều khoản liên quan mà không làm quá tải ngữ cảnh của mô hình.", ans: "Đ" },
+                { text: "d) Sử dụng kỹ thuật RAG đảm bảo 100% câu trả lời luôn đúng tuyệt đối nên con người không cần kiểm tra lại.", ans: "S" }
+            ]
+        },
+        {
+            stem: "Tình huống 6 (Kiến trúc AI Agent): Một nhóm học sinh phát triển dự án 'AI Agent Hỗ trợ hướng nghiệp THPT' giúp học sinh lớp 12 tìm hiểu ngành nghề phù hợp với tổ hợp môn và sở thích.",
+            items: [
+                { text: "a) AI Agent khác với chatbot thông thường ở khả năng tự lập kế hoạch thực hiện chuỗi bước: hỏi làm rõ sở thích -> tra cứu đề án tuyển sinh -> đối chiếu điểm chuẩn -> gợi ý 3 nhóm ngành.", ans: "Đ" },
+                { text: "b) AI Agent được phép tự động nộp hồ sơ đăng ký xét tuyển đại học thay cho học sinh mà không cần hỏi ý kiến.", ans: "S" },
+                { text: "c) Trong câu lệnh hệ thống (System Prompt), cần ràng buộc AI không được gợi ý ngành nghề dựa trên định kiến giới tính (ví dụ mặc định nữ không hợp ngành kỹ thuật).", ans: "Đ" },
+                { text: "d) Mỗi gợi ý ngành học của Agent cần đính kèm trích dẫn nguồn từ Đề án tuyển sinh chính thức để tăng tính minh bạch.", ans: "Đ" }
+            ]
+        },
+        {
+            stem: "Tình huống 7 (Quản trị rủi ro AI): Xét hai ứng dụng AI: (1) AI gợi ý bộ lọc màu sắc khi chỉnh sửa ảnh phong cảnh; (2) AI tự động chấm điểm bài thi tự luận môn Ngữ văn trong kỳ thi tốt nghiệp.",
+            items: [
+                { text: "a) Hai ứng dụng trên có mức độ rủi ro hoàn toàn ngang nhau.", ans: "S" },
+                { text: "b) Ứng dụng (2) thuộc nhóm rủi ro cao vì sai sót của thuật toán có thể ảnh hưởng trực tiếp đến quyền lợi và tương lai của thí sinh.", ans: "Đ" },
+                { text: "c) Với ứng dụng (2), cần áp dụng cơ chế giám sát kép (AI hỗ trợ gợi ý thang điểm, giáo viên chấm độc lập và phúc khảo khi có chênh lệch).", ans: "Đ" },
+                { text: "d) Nếu ứng dụng (1) nhận diện nhầm màu bầu trời, hậu quả xã hội thường không nghiêm trọng nên không cần quy trình phúc khảo phức tạp.", ans: "Đ" }
+            ]
+        },
+        {
+            stem: "Tình huống 8 (Trách nhiệm công dân số với AI tạo sinh): Trên mạng xã hội xuất hiện một đoạn ghi âm giọng nói giống hệt một thầy giáo trong trường đang phát ngôn thiếu chuẩn mực, thực chất được tạo ra bằng công cụ nhân bản giọng nói AI (Voice Cloning).",
+            items: [
+                { text: "a) Việc sử dụng công cụ AI để giả mạo giọng nói xúc phạm danh dự người khác là hành vi vi phạm đạo đức và pháp luật.", ans: "Đ" },
+                { text: "b) Học sinh khi nghe được đoạn ghi âm này nên lập tức chia sẻ vào các nhóm chat để cảnh báo mọi người.", ans: "S" },
+                { text: "c) Công dân số có trách nhiệm kiểm chứng nguồn gốc thông tin, không tiếp tay khuếch tán nội dung giả mạo và báo cáo cho nhà trường/cơ quan chức năng.", ans: "Đ" },
+                { text: "d) Công nghệ AI tạo sinh chỉ mang lại tác hại nên cần cấm hoàn toàn việc nghiên cứu và học tập về AI.", ans: "S" }
+            ]
+        },
+        {
+            stem: "Tình huống 9 (Tinh chỉnh tham số & Đánh giá hệ thống): Khi xây dựng một trợ lý AI giải bài tập Vật lý và Toán học cho học sinh lớp 12.",
+            items: [
+                { text: "a) Nên thiết lập tham số Temperature (nhiệt độ) ở mức rất cao (ví dụ 1.5) để AI sáng tạo ra nhiều công thức toán học mới chưa từng có.", ans: "S" },
+                { text: "b) Thiết lập tham số Temperature thấp (gần 0) giúp câu trả lời của AI mang tính xác định, bám sát quy tắc logic và công thức chuẩn.", ans: "Đ" },
+                { text: "c) Ngoài độ chính xác của đáp số, cần đánh giá hệ thống dựa trên tiêu chí sư phạm: AI có giải thích rõ từng bước lập luận hay không.", ans: "Đ" },
+                { text: "d) Việc thử nghiệm hệ thống trên nhiều dạng bài tập từ dễ đến khó (Test Suite) giúp phát hiện sớm các lỗ hổng suy luận của mô hình.", ans: "Đ" }
+            ]
+        },
+        {
+            stem: "Tình huống 10 (Phát triển bền vững & Kiến tạo giải pháp AI): Nhóm học sinh tại Đồng Tháp xây dựng dự án Khoa học Kỹ thuật 'Ứng dụng AI nhận diện sâu bệnh trên lá sầu riêng và tư vấn biện pháp phòng trừ cho nông dân địa phương'.",
+            items: [
+                { text: "a) Ứng dụng này thể hiện đúng tinh thần dùng AI giải quyết bài toán thực tiễn của địa phương, mang lại lợi ích xã hội và kinh tế bền vững.", ans: "Đ" },
+                { text: "b) Để đảm bảo tính công bằng và khả năng tiếp cận cho nông dân lớn tuổi, giao diện ứng dụng nên hỗ trợ giọng nói tiếng Việt rõ ràng và chữ viết dễ đọc.", ans: "Đ" },
+                { text: "c) Dữ liệu ảnh lá bệnh chỉ cần tải vài tấm ảnh trên mạng nước ngoài là đủ dùng cho vườn cây tại Đồng Tháp.", ans: "S" },
+                { text: "d) Ứng dụng cần có lưu ý khuyến cáo nông dân tham khảo thêm ý kiến kỹ sư nông nghiệp trước khi phun thuốc bảo vệ thực vật với liều lượng lớn.", ans: "Đ" }
+            ]
+        }
+    ];
+
+    
+        // CẤU HÌNH ĐƯỜNG DẪN GOOGLE APPS SCRIPT ĐỂ ĐẨY ĐIỂM VỀ GOOGLE SHEET & GMAIL (tuantb2th@gmail.com)
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDiSPLc-7QgxvYztCXPjEInAjbgumWTrpM7yh4P1SFVk2rr9UoQJWQIi8zuFKRpa4f/exec";
+
+    let mcqList = [];
+    let examResult = null;
+
+    function shuffleArray(arr) {
+        let copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function renderExam() {
+        // Xáo trộn đáp án từng câu MCQ
+        mcqList = rawMcqData.map(item => {
+            let shuffledOpts = shuffleArray(item.opts);
+            return {
+                q: item.q,
+                opts: shuffledOpts,
+                correctIndex: shuffledOpts.indexOf(item.correct)
+            };
+        });
+
+        // Render 50 câu MCQ
+        let mcqHTML = '';
+        mcqList.forEach((item, idx) => {
+            let optsHTML = item.opts.map((opt, oIdx) => `
+                <label>
+                    <input type="radio" name="mcq_${idx}" value="${oIdx}">
+                    <b>${String.fromCharCode(65 + oIdx)}.</b> ${opt}
+                </label>
+            `).join('');
+
+            mcqHTML += `
+                <div class="question-card">
+                    <div class="question-title">Câu ${idx + 1}: ${item.q}</div>
+                    <div class="options">${optsHTML}</div>
+                </div>
+            `;
+        });
+        document.getElementById('mcq-container').innerHTML = mcqHTML;
+
+        // Render 10 câu Đúng / Sai
+        let tfHTML = '';
+        tfData.forEach((item, idx) => {
+            let rowsHTML = item.items.map((sub, sIdx) => `
+                <tr>
+                    <td>${sub.text}</td>
+                    <td class="center"><input type="radio" name="tf_${idx}_${sIdx}" value="Đ"></td>
+                    <td class="center"><input type="radio" name="tf_${idx}_${sIdx}" value="S"></td>
+                </tr>
+            `).join('');
+
+            tfHTML += `
+                <div class="question-card">
+                    <div class="question-title">Câu ${idx + 1}. ${item.stem}</div>
+                    <table class="tf-table">
+                        <thead>
+                            <tr>
+                                <th>Mệnh đề / Nhận định</th>
+                                <th>Đúng</th>
+                                <th>Sai</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHTML}</tbody>
+                    </table>
+                </div>
+            `;
+        });
+        document.getElementById('tf-container').innerHTML = tfHTML;
+    }
+
+    function submitExam() {
+        const name = document.getElementById('studentName').value.trim();
+        const className = document.getElementById('studentClass').value.trim();
+
+        if (!name || !className) {
+            alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp bài!");
+            document.getElementById('studentName').focus();
+            return;
+        }
+
+        if (!confirm("Bạn có chắc chắn muốn nộp bài kiểm tra không? Sau khi nộp sẽ không thể chỉnh sửa hay xem lại đáp án.")) {
+            return;
+        }
+
+        let mcqCorrect = 0;
+        let tfCorrect = 0;
+
+        // Chấm 50 câu MCQ (mỗi câu 0.12 điểm -> tổng 6.0 điểm)
+        mcqList.forEach((item, idx) => {
+            const radios = document.getElementsByName(`mcq_${idx}`);
+            let selected = -1;
+            for (let r of radios) {
+                if (r.checked) {
+                    selected = parseInt(r.value);
+                    break;
+                }
+            }
+            if (selected === item.correctIndex) {
+                mcqCorrect++;
+            }
+        });
+
+        // Chấm 40 ý Đúng/Sai (mỗi ý đúng 0.1 điểm -> tổng 4.0 điểm)
+        tfData.forEach((item, idx) => {
+            item.items.forEach((sub, sIdx) => {
+                const radios = document.getElementsByName(`tf_${idx}_${sIdx}`);
+                let selected = "";
+                for (let r of radios) {
+                    if (r.checked) {
+                        selected = r.value;
+                        break;
+                    }
+                }
+                if (selected === sub.ans) {
+                    tfCorrect++;
+                }
+            });
+        });
+
+        const totalItems = 90; // 50 câu MCQ + 40 ý Đúng/Sai
+        const totalCorrect = mcqCorrect + tfCorrect;
+        const totalIncorrect = totalItems - totalCorrect;
+        
+        // Tính thang điểm 10 (50 * 0.12 + 40 * 0.1 = 10.0)
+        const rawScore = (mcqCorrect * 0.12) + (tfCorrect * 0.1);
+        const finalScore = Math.round(rawScore * 100) / 100;
+        const isPassed = finalScore >= 5.0;
+        const statusText = isPassed ? "Đạt" : "Chưa đạt";
+
+        // Khóa toàn bộ input không cho sửa hoặc xem đáp án
+        const allInputs = document.querySelectorAll('#examForm input, #studentName, #studentClass');
+        allInputs.forEach(inp => inp.disabled = true);
+        const btnSubmit = document.getElementById('btnSubmit');
+        btnSubmit.disabled = true;
+        btnSubmit.innerText = "ĐÃ NỘP BÀI";
+
+        // Lưu kết quả để xuất Excel
+        const now = new Date();
+        const timestamp = now.toLocaleString('vi-VN');
+        examResult = {
+            name: name,
+            className: className,
+            mcqCorrect: mcqCorrect,
+            tfCorrect: tfCorrect,
+            totalCorrect: totalCorrect,
+            totalIncorrect: totalIncorrect,
+            score: finalScore.toFixed(2),
+            status: statusText,
+            time: timestamp
+        };
+
+        // Hiển thị kết quả
+        document.getElementById('res-student-info').innerHTML = `Thí sinh: <b>${name}</b> | Lớp: <b>${className}</b>`;
+        document.getElementById('res-total-score').innerText = finalScore.toFixed(2);
+        document.getElementById('res-correct').innerText = totalCorrect;
+        document.getElementById('res-incorrect').innerText = totalIncorrect;
+
+        const badgeHTML = isPassed 
+            ? `<span class="badge-pass">XẾP LOẠI: ĐẠT (≥ 5.0 điểm)</span>` 
+            : `<span class="badge-fail">XẾP LOẠI: CHƯA ĐẠT (< 5.0 điểm)</span>`;
+        document.getElementById('res-status-badge').innerHTML = badgeHTML;
+
+        const resBox = document.getElementById('result-box');
+        resBox.style.display = 'block';
+        resBox.scrollIntoView({ behavior: 'smooth' });
+
+        // Tự động gửi dữ liệu về Google Sheet & Gmail tuantb2th@gmail.com
+        const syncDiv = document.getElementById('sync-status');
+        if (GOOGLE_SCRIPT_URL === "DAN_LINK_WEB_APP_GOOGLE_APPS_SCRIPT_CUA_THAY_VAO_DAY" || !GOOGLE_SCRIPT_URL.startsWith("http")) {
+            syncDiv.style.background = "#f8d7da";
+            syncDiv.style.color = "#721c24";
+            syncDiv.style.borderColor = "#f5c6cb";
+            syncDiv.innerHTML = "⚠️ Chưa gắn link Google Apps Script! Học sinh vui lòng bấm nút Xuất Bảng Điểm Excel bên dưới để nộp cho thầy.";
+        } else {
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(examResult)
+            })
+            .then(() => {
+                syncDiv.style.background = "#d4edda";
+                syncDiv.style.color = "#155724";
+                syncDiv.style.borderColor = "#c3e6cb";
+                syncDiv.innerHTML = "✅ Đã gửi kết quả thành công về hệ thống Google Sheet & Gmail của thầy (tuantb2th@gmail.com)!";
+            })
+            .catch((err) => {
+                syncDiv.style.background = "#f8d7da";
+                syncDiv.style.color = "#721c24";
+                syncDiv.style.borderColor = "#f5c6cb";
+                syncDiv.innerHTML = "❌ Lỗi kết nối mạng khi gửi tự động. Em hãy bấm nút Xuất Bảng Điểm Excel bên dưới để nộp cho thầy!";
+            });
+        }
+    }
+
+    // Xuất bảng điểm ra file Excel (.xls) có cột Kết quả (Đạt / Chưa đạt)
+    function exportToExcel() {
+        if (!examResult) return;
+
+        const tableHTML = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    table { border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 12pt; }
+                    th { background-color: #1e3799; color: #ffffff; font-weight: bold; border: 1px solid #000000; padding: 8px; text-align: center; }
+                    td { border: 1px solid #000000; padding: 8px; text-align: center; }
+                    td.left { text-align: left; }
+                    .title { font-size: 14pt; font-weight: bold; text-align: center; border: none; }
+                </style>
+            </head>
+            <body>
+                <table>
+                    <tr><td colspan="9" class="title">BẢNG ĐIỂM KIỂM TRA MÔN TRÍ TUỆ NHÂN TẠO (AI) - KHỐI 12</td></tr>
+                    <tr><td colspan="9" style="text-align:center; border:none;">Trường THPT Thanh Bình 2</td></tr>
+                    <tr><td colspan="9" style="border:none;"></td></tr>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Họ và tên học sinh</th>
+                            <th>Lớp</th>
+                            <th>Số câu đúng Phần I (50 câu)</th>
+                            <th>Số ý đúng Phần II (40 ý)</th>
+                            <th>Tổng số câu/ý đúng</th>
+                            <th>Tổng số câu/ý sai</th>
+                            <th>Tổng điểm (Thang 10)</th>
+                            <th>Kết quả</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td class="left">${examResult.name}</td>
+                            <td>${examResult.className}</td>
+                            <td>${examResult.mcqCorrect} / 50</td>
+                            <td>${examResult.tfCorrect} / 40</td>
+                            <td>${examResult.totalCorrect}</td>
+                            <td>${examResult.totalIncorrect}</td>
+                            <td style="font-weight:bold; color:#c0392b;">${examResult.score.replace('.', ',')}</td>
+                            <td style="font-weight:bold; color:${examResult.status === 'Đạt' ? '#27ae60' : '#c0392b'};">${examResult.status}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </body>
+            </html>
+        `;
+
+        const blob = new Blob(['﻿' + tableHTML], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        
+        // Tạo tên file sạch theo tên học sinh và lớp
+        const safeName = examResult.name.replace(/\s+/g, '_');
+        const safeClass = examResult.className.replace(/\s+/g, '_');
+        link.href = url;
+        link.download = `Bang_Diem_AI_12_${safeClass}_${safeName}.xls`;
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    
+    // Hạn chế mở công cụ kiểm tra mã nguồn (DevTools / chuột phải / Ctrl+U / F12) khi học sinh làm bài
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    document.addEventListener('keydown', function(e) {
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+            (e.ctrlKey && ['U', 'u', 'S', 's'].includes(e.key))
+        ) {
+            e.preventDefault();
+        }
+    });
+
+    window.onload = renderExam;
+</script>
+
+</body>
+</html>
